@@ -1,11 +1,12 @@
 const DEFAULT_MODEL = 'llama-3.3-70b-versatile';
+const GROQ_API_KEY = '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';
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GROQ_API_KEY;
+  const apiKey = GROQ_API_KEY;
   if (!apiKey) {
     return res.status(500).json({ error: 'GROQ_API_KEY is not configured' });
   }

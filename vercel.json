@@ -15,6 +15,7 @@
     }
   ],
   "routes": [
+    { "src": "/api/groq", "dest": "/api/groq/index.cjs" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
