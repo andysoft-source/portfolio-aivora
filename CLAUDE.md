@@ -53,10 +53,13 @@ src/
 ### Environment Variables
 Create `.env` file with:
 ```env
+GROQ_API_KEY=your_groq_api_key
 VITE_GOOGLE_FOLDER_ID=your_google_drive_folder_id
 VITE_GOOGLE_API_KEY=your_google_api_key
 VITE_GITHUB_USERNAME=your_github_username
 ```
+
+On Vercel, register `GROQ_API_KEY` in Project Settings → Environment Variables (Production / Preview), then redeploy.
 
 ### Import Patterns
 The project uses organized imports:
