@@ -24,7 +24,7 @@ export const EXPERIENCES = [
     },
   },
   {
-    period: "Mar 2023 – Mar 2026",
+    period: "Mar 2023 – Present",
     role: "Freelance Software Engineer",
     company: {
       name: "Upwork",
@@ -47,7 +47,7 @@ export const EXPERIENCES = [
     },
   },
   {
-    period: "Sep 2020 – Feb 2022",
+    period: "Sep 2022 – Feb 2024",
     role: "Junior Developer",
     company: {
       name: "DaBridge",

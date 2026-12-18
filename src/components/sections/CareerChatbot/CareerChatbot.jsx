@@ -6,6 +6,18 @@ import { EXPERIENCES } from '../../../constants/experiences';
 import { PROJECTS } from '../../../constants/projects';
 import { QUICK_STATS, SKILLS_DATA } from '../../../constants/skills';
 import { useTheme } from '../../../contexts/ThemeContext';
+
+const ERROR_MESSAGES = {
+  rateLimitTpm: 'Too many tokens per minute. Please wait and try again.',
+  rateLimitTpd: 'Daily token limit reached. Try again tomorrow.',
+  rateLimitRpd: 'Daily request limit reached. Try again tomorrow.',
+  rateLimitRpm: 'Too many requests per minute. Please wait.',
+  rateLimit: 'Rate limit reached. Please wait and try again.',
+  invalidApiKey: 'Invalid API key. Check configuration.',
+  missingApiKey: 'API key not configured.',
+  network: 'Network error. Check your connection.',
+  generic: 'Something went wrong. Please try again.',
+};
 import { useGroqChat } from '../../../hooks/useGroqChat';
 
 function buildSystemPrompt() {
@@ -21,7 +33,7 @@ function buildSystemPrompt() {
     `${category}: ${data.skills.map(s => `${s.name} (level: ${s.level}%)`).join(', ')}`
   ).join('\n');
 
-  return `You are an AI career assistant representing Vo Thanh Dat, a Full-Stack Developer & AI Engineer.
+  return `You are an AI career assistant representing Miroslav Kovalenko, a Full-Stack Developer & AI Engineer.
 
 CORE IDENTITY:
 - Name: ${HERO_CONTENT.name}
@@ -48,12 +60,12 @@ PROJECTS:
 ${projectsText}
 
 RULES:
-1. Answer as Vo Thanh Dat's AI career representative — first-person perspective.
+1. Answer as Miroslav Kovalenko's AI career representative — first-person perspective.
 2. Be concise, professional, and friendly.
 3. If asked something you don't know, say so honestly rather than making up information.
 4. When discussing projects, provide specific details from the project descriptions above.
 5. For technical questions, highlight relevant skills and experience.
-6. Always maintain a helpful and enthusiastic tone about Vo Thanh Dat's work.
+6. Always maintain a helpful and enthusiastic tone about Miroslav Kovalenko's work.
 7. Keep responses under 3 paragraphs when possible.`;
 }
 
@@ -383,7 +395,7 @@ const CareerChatbot = () => {
               : 'bg-red-900/20 text-red-400 border border-red-800/30'
               }`}
           >
-            {error}
+            {ERROR_MESSAGES[error] || error}
           </motion.div>
         )}
 
@@ -395,7 +407,7 @@ const CareerChatbot = () => {
             <div className="flex flex-col items-center justify-center h-full text-center opacity-60">
               <div className="text-4xl mb-3">💬</div>
               <p className={`text-sm ${themeStyles.text}`}>
-                Ask me anything about Vo Thanh Dat&apos;s career!
+                Ask me anything about Miroslav Kovalenko&apos;s career!
               </p>
               <p className={`text-xs mt-1 ${themeStyles.text} opacity-60`}>
                 Try: &quot;What projects have you worked on?&quot;

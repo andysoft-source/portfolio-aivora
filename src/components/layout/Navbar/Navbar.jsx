@@ -76,7 +76,7 @@ export default function Navbar() {
                             whileHover={{ scale: 1.05 }}
                             transition={{ duration: 0.2 }}
                         >
-                            Vo Thanh Dat&apos;s Portfolio
+                            Miroslav Kovalenko&apos;s Portfolio
                         </motion.span>
                     </div>
 

@@ -58,7 +58,7 @@ export const SKILLS_DATA = {
 };
 
 export const QUICK_STATS = [
-  { label: "Years Experience", value: "7+", icon: "📅" },
+  { label: "Years Experience", value: "3+", icon: "📅" },
   { label: "Projects Built", value: "40+", icon: "🚀" },
   { label: "Technologies", value: "25+", icon: "⚡" },
   { label: "Happy Clients", value: "50+", icon: "🤝" },

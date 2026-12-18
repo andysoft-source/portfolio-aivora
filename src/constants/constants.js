@@ -1,11 +1,11 @@
 export const HERO_CONTENT = {
-  name: "Vo Thanh Dat",
+  name: "Miroslav Kovalenko",
   roles: [
     "AI-Driven Full-Stack Developer",
     "Backend & Microservices",
     "Mobile Engineer",
   ],
-  summary: `Full-stack and mobile engineer with 7+ years of experience, specializing in integrating AI and machine learning capabilities into production applications. Proficient in NLP-based document classification, collaborative filtering recommendation engines, microservices architecture, and automated workflow pipelines. Skilled across React, Next.js, Flutter, Node.js, Django, and Python, with a strong focus on driving measurable improvements in performance, user engagement, and operational efficiency.`,
+  summary: `Full-stack and mobile engineer with 3+ years of experience, specializing in integrating AI and machine learning capabilities into production applications. Proficient in NLP-based document classification, collaborative filtering recommendation engines, microservices architecture, and automated workflow pipelines. Skilled across React, Next.js, Flutter, Node.js, Django, and Python, with a strong focus on driving measurable improvements in performance, user engagement, and operational efficiency.`,
   highlights: [
     "AI/ML — NLP, Collaborative Filtering & Automation",
     "React / Next.js / Flutter Frontend & Mobile",

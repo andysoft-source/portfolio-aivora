@@ -255,7 +255,7 @@ Comprehensive development documentation is available in the `docs/claude-develop
 
 ## 👨‍💻 Author
 
-**Vo Thanh Dat** - Full Stack Developer & AI Engineer
+**Miroslav Kovalenko** - Full Stack Developer & AI Engineer
 
 ---
 
