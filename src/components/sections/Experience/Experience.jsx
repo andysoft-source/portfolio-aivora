@@ -31,8 +31,6 @@ const cardVariants = {
 
 // Experience card component
 const ExperienceCard = ({ experience, index, isExpanded, onToggle, theme }) => {
-  const isCurrentRole = experience.period.includes("Present");
-  
   return (
     <motion.div
       variants={cardVariants}
@@ -44,18 +42,6 @@ const ExperienceCard = ({ experience, index, isExpanded, onToggle, theme }) => {
       }`}
       onClick={onToggle}
     >
-      {isCurrentRole && (
-        <div className="absolute -top-3 -right-3">
-          <div className={`px-3 py-1 rounded-full text-xs font-semibold ${
-            theme === 'light'
-              ? 'bg-green-100 text-green-700 border border-green-200'
-              : 'bg-green-900/30 text-green-400 border border-green-500/30'
-          }`}>
-            Current Role
-          </div>
-        </div>
-      )}
-
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-[34px]">
         <div className="flex-1">

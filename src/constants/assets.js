@@ -1,4 +1,3 @@
-import logo from "../assets/Logo.png";
 import aiContentModeration from "../assets/projects/ai-content-moderation.png";
 import automotiveParts from "../assets/projects/automotive-parts.png";
 import autowiniEnPng from "../assets/projects/Autowini-EN.png";
@@ -37,8 +36,4 @@ export const projectImages = {
   aiContentModeration,
   iarptAudio,
   orbix,
-};
-
-export const generalImages = {
-  logo,
 };

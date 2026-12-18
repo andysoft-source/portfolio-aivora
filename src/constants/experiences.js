@@ -1,29 +1,5 @@
 export const EXPERIENCES = [
   {
-    period: "Oct 2024 – Dec 2025",
-    role: "Senior Software Engineer",
-    company: {
-      name: "AIConnect",
-      url: "#",
-    },
-    type: "Full-time",
-    highlights: [
-      "Led development of a microservices-based platform serving 4k+ daily active users, reducing latency by 35%.",
-      "Architected and implemented RESTful APIs using Node.js and PostgreSQL, integrated with AWS Lambda for serverless workloads.",
-      "Mentored a team of 4 junior engineers through code reviews, pair programming, and weekly tech talks.",
-      "Collaborated cross-functionally with product and design to ship 3 major features on time and within scope.",
-      "Integrated an NLP-based document classification module into the core platform, reducing manual content review time by 40%.",
-    ],
-    techStack: {
-      frontend: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-      backend: ["Node.js", "Express", "Django", "REST APIs"],
-      database: ["PostgreSQL", "Redis"],
-      ai: ["NLP", "Document Classification"],
-      devops: ["AWS Lambda", "Docker", "Kubernetes", "CI/CD"],
-      tools: ["Git", "Postman", "Slack"],
-    },
-  },
-  {
     period: "Mar 2023 – Present",
     role: "Freelance Software Engineer",
     company: {
@@ -39,15 +15,16 @@ export const EXPERIENCES = [
     ],
     techStack: {
       frontend: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+      mobile: ["Flutter", "React Native", "Dart", "Android", "iOS"],
       backend: ["Node.js", "Express", "Python", "REST APIs"],
-      database: ["PostgreSQL", "MongoDB", "Redis"],
+      database: ["PostgreSQL", "MongoDB", "Redis", "Firebase"],
       devops: ["Docker", "Kubernetes", "AWS"],
       automation: ["n8n", "Webhooks", "API Integration"],
       tools: ["Git", "VS Code", "Linux"],
     },
   },
   {
-    period: "Sep 2022 – Feb 2024",
+    period: "Sep 2022 – Feb 2023",
     role: "Junior Developer",
     company: {
       name: "DaBridge",
