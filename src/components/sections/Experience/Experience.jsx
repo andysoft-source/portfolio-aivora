@@ -225,7 +225,7 @@ export default function Experience() {
             currentTheme === 'light' ? 'text-gray-600' : 'text-neutral-400'
           }`}
         >
-          My journey through full-stack development, from graduate roles to senior engineering positions.
+          Junior developer from September 2022 to February 2023, then freelance software engineering from March 2023 to the present — 4+ years of professional work.
           Click on any experience to explore detailed achievements and technologies.
         </motion.p>
       </div>

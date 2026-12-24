@@ -8,10 +8,10 @@ export const EXPERIENCES = [
     },
     type: "Freelance",
     highlights: [
-      "Built and maintained a React/TypeScript front-end for an e-commerce platform with 500K+ monthly users.",
-      "Optimized database queries and introduced Redis caching, improving page load time by 50%.",
-      "Contributed to migration from monolith to microservices architecture using Docker and Kubernetes.",
-      "Delivered AI-driven workflow automation solutions for multiple clients, cutting operational overhead by an average of 60%.",
+      "Delivered end-to-end web and mobile work for freelance clients, from React and Next.js interfaces to Flutter and React Native apps.",
+      "Implemented backend services and integrations with Node.js, Python, PostgreSQL, Redis, and Firebase.",
+      "Improved client application performance through query optimization, caching, and cleaner data flows.",
+      "Built workflow automations with n8n and webhooks, reducing manual operations for multiple clients.",
     ],
     techStack: {
       frontend: ["React", "TypeScript", "Next.js", "Tailwind CSS"],

@@ -5,7 +5,7 @@ export const SKILLS_DATA = {
     color: "from-blue-500 to-indigo-500",
     skills: [
       { name: "Python", level: 88, years: 4, projects: 12 },
-      { name: "JavaScript", level: 90, years: 5, projects: 20 },
+      { name: "JavaScript", level: 90, years: 4, projects: 20 },
       { name: "TypeScript", level: 85, years: 3, projects: 15 },
       { name: "C/C++", level: 65, years: 2, projects: 4 },
     ]

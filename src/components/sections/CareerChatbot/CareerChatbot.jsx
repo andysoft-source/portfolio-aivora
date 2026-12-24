@@ -33,7 +33,7 @@ function buildSystemPrompt() {
     `${category}: ${data.skills.map(s => `${s.name} (level: ${s.level}%)`).join(', ')}`
   ).join('\n');
 
-  return `You are an AI career assistant representing Miroslav Kovalenko, a Full-Stack Developer & AI Engineer.
+  return `You are an AI career assistant representing Miroslav Kovalenko, a freelance full-stack and mobile engineer with 4+ years of experience.
 
 CORE IDENTITY:
 - Name: ${HERO_CONTENT.name}
@@ -66,7 +66,8 @@ RULES:
 4. When discussing projects, provide specific details from the project descriptions above.
 5. For technical questions, highlight relevant skills and experience.
 6. Always maintain a helpful and enthusiastic tone about Miroslav Kovalenko's work.
-7. Keep responses under 3 paragraphs when possible.`;
+7. Keep responses under 3 paragraphs when possible.
+8. Career path is Junior Developer (Sep 2022 – Feb 2023) then Freelance Software Engineer (Mar 2023 – Present). Do not describe Miroslav as a senior engineer or claim a senior title.`;
 }
 
 function ChatMessage({ message, currentTheme }) {
