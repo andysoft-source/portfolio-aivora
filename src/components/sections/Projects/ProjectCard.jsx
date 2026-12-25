@@ -1,157 +1,134 @@
 import { motion } from "framer-motion";
 import PropTypes from "prop-types";
+import { ArrowUpRight } from "lucide-react";
 import { useTheme } from "../../../contexts/ThemeContext";
 import OptimizedImage from "../../ui/common/OptimizedImage";
 import { getThemeFocusRing } from "../../../utils/accessibility";
 
-// Clean animation variants without conflicts
 const cardVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    visible: { 
-        opacity: 1, 
-        y: 0, 
-        scale: 1,
-        transition: { duration: 0.6, ease: "easeOut" } 
+    hidden: { opacity: 0, y: 18 },
+    visible: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.4, ease: "easeOut" },
     },
-};
-
-const hoverVariants = {
-    rest: { 
-        y: 0, 
-        scale: 1,
-        transition: { duration: 0.3, ease: "easeOut" } 
-    },
-    hover: { 
-        y: -8, 
-        scale: 1.02,
-        transition: { duration: 0.3, ease: "easeOut" }
-    }
 };
 
 const ProjectCard = ({ project, onReadMore }) => {
     const { currentTheme } = useTheme();
+    const isLight = currentTheme === "light";
+    const visibleTech = project.technologies.main.slice(0, 4);
 
-    const extraTechnologies =
-        project.technologies.others?.length > 0
-            ? project.technologies.others
-            : project.technologies.additional ?? [];
-
-    // Get theme-specific colors and styles
-    const getCardStyles = () => {
-        if (currentTheme === 'light') {
-            return {
-                card: 'bg-white border-zinc-200 shadow-lg hover:shadow-xl hover:border-teal-200',
-                cardTitle:
-                    'text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-teal-800 via-zinc-800 to-emerald-800 bg-clip-text text-transparent',
-                description: 'text-zinc-600',
-                techBadge:
-                    'inline-flex items-center rounded-full border border-teal-100 bg-teal-50/90 px-2.5 py-1 text-xs font-medium text-teal-900/85 transition-colors duration-200 hover:border-teal-200 hover:bg-teal-50 hover:text-teal-900',
-                liveSite:
-                    'rounded-xl border border-teal-600/30 bg-teal-700 py-2.5 text-sm font-medium text-white shadow-sm transition-colors duration-200 hover:bg-teal-800 hover:border-teal-700/40 active:scale-[0.99]',
-            };
-        }
-        return {
-            card: 'bg-zinc-900 border-zinc-800 shadow-lg hover:shadow-2xl hover:border-teal-500/30 shadow-black/20',
-            cardTitle:
-                'text-3xl md:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-teal-200 via-emerald-200 to-cyan-100 bg-clip-text text-transparent',
-            description: 'text-zinc-300',
-            techBadge:
-                'inline-flex items-center rounded-full border border-teal-500/30 bg-teal-950/40 px-2.5 py-1 text-xs font-medium text-teal-200/95 transition-colors duration-200 hover:border-teal-400/40 hover:bg-teal-900/50 hover:text-teal-100',
+    const styles = isLight
+        ? {
+            card: "bg-white border-zinc-200/90 shadow-[0_1px_2px_rgba(24,24,27,0.04),0_12px_32px_rgba(24,24,27,0.06)] hover:border-teal-300/80 hover:shadow-[0_8px_28px_rgba(15,118,110,0.10)]",
+            title: "text-zinc-900",
+            summary: "text-zinc-600",
+            tech: "border-zinc-200 bg-zinc-50 text-zinc-700",
+            details:
+                "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 hover:bg-zinc-50",
             liveSite:
-                'rounded-xl border border-teal-400/40 bg-teal-600 py-2.5 text-sm font-medium text-teal-50 shadow-sm transition-colors duration-200 hover:bg-emerald-600 hover:border-emerald-400/45 active:scale-[0.99]',
+                "bg-teal-800 text-white hover:bg-teal-900",
+            liveSiteMuted:
+                "border border-zinc-200 bg-zinc-100 text-zinc-400 cursor-not-allowed",
+        }
+        : {
+            card: "bg-zinc-900/80 border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_16px_40px_rgba(0,0,0,0.28)] hover:border-teal-400/30 hover:shadow-[0_18px_44px_rgba(0,0,0,0.38)]",
+            title: "text-zinc-50",
+            summary: "text-zinc-400",
+            tech: "border-white/[0.08] bg-white/[0.04] text-zinc-300",
+            details:
+                "border-white/[0.10] bg-white/[0.03] text-zinc-200 hover:border-white/[0.16] hover:bg-white/[0.06]",
+            liveSite:
+                "bg-teal-500 text-zinc-950 hover:bg-teal-400",
+            liveSiteMuted:
+                "border border-white/[0.08] bg-white/[0.04] text-zinc-500 cursor-not-allowed",
         };
-    };
-
-    const styles = getCardStyles();
 
     return (
-        <>
-            <motion.div
-                variants={cardVariants}
-                initial="hidden"
-                animate="visible"
-                className="relative h-full group"
+        <motion.article
+            variants={cardVariants}
+            initial="hidden"
+            animate="visible"
+            className="h-full"
+        >
+            <div
+                role="group"
+                tabIndex={0}
+                onClick={onReadMore}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onReadMore();
+                    }
+                }}
+                aria-label={`${project.title} — press Enter or Space to open details`}
+                className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border transition-[border-color,box-shadow,transform] duration-300 ease-out hover:-translate-y-1 ${styles.card} ${getThemeFocusRing(currentTheme)}`}
             >
-                <motion.div
-                    variants={hoverVariants}
-                    initial="rest"
-                    whileHover="hover"
-                    className="h-full"
-                >
-                    <div
-                        role="group"
-                        tabIndex={0}
-                        onClick={onReadMore}
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                                e.preventDefault();
-                                onReadMore();
-                            }
-                        }}
-                        aria-label={`${project.title} — press Enter or Space to open details`}
-                        className={`rounded-xl py-6 px-3 border flex flex-col h-full transition-all duration-300 cursor-pointer ${styles.card}`}
-                        style={{ minHeight: "420px" }}
-                    >
-                        
-                        {/* Project Image */}
-                        <OptimizedImage
-                            src={project.image}
-                            alt={project.title}
-                            className="rounded-lg mb-5"
-                            aspectRatio="aspect-video"
-                        />
+                <div className="relative overflow-hidden">
+                    <OptimizedImage
+                        src={project.image}
+                        alt={project.title}
+                        matchSource
+                    />
+                </div>
 
-                        {/* Project Title */}
-                        <h3 className={`mb-5 w-full text-center ${styles.cardTitle}`}>
-                            {project.title}
-                        </h3>
+                <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
+                    <h3 className={`line-clamp-2 min-h-[3.125rem] text-[1.125rem] font-semibold leading-snug tracking-[-0.02em] ${styles.title}`}>
+                        {project.title}
+                    </h3>
 
-                        {/* Tech stack: main + extra in one flowing row */}
-                        <div className="mb-4 flex-1 flex flex-col">
-                            <div className="flex flex-wrap gap-2">
-                                {project.technologies.main.map((tech, i) => (
-                                    <span
-                                        key={`main-${i}-${tech}`}
-                                        className={styles.techBadge}
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                                {extraTechnologies.map((tech, i) => (
-                                    <span
-                                        key={`extra-${i}-${tech}`}
-                                        className={styles.techBadge}
-                                    >
-                                        {tech}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
+                    <p className={`mt-2 line-clamp-2 min-h-[2.5rem] text-[13px] leading-5 ${styles.summary}`}>
+                        {project.description.summary}
+                    </p>
 
-                        <div className="mt-auto w-full">
-                            <a
-                                href={project.url || "#"}
-                                {...(project.url
-                                    ? { target: "_blank", rel: "noopener noreferrer" }
-                                    : { "aria-disabled": true })}
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    if (!project.url) e.preventDefault();
-                                }}
-                                className={`flex w-full justify-center px-4 py-2.5 text-sm transition-all duration-200 ${styles.liveSite} ${getThemeFocusRing(currentTheme)}`}
-                                aria-label={
-                                    project.url
-                                        ? `Visit ${project.title} live site`
-                                        : `${project.title} live site not linked`
-                                }
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                        {visibleTech.map((tech) => (
+                            <span
+                                key={tech}
+                                className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium leading-4 ${styles.tech}`}
                             >
-                                Live Site
-                            </a>
-                        </div>
+                                {tech}
+                            </span>
+                        ))}
                     </div>
-                </motion.div>
-            </motion.div>
-        </>
+
+                    <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onReadMore();
+                            }}
+                            className={`inline-flex h-10 items-center justify-center rounded-lg border px-3 text-[13px] font-medium transition-colors duration-200 ${styles.details} ${getThemeFocusRing(currentTheme)}`}
+                        >
+                            Details
+                        </button>
+                        <a
+                            href={project.url || "#"}
+                            {...(project.url
+                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                : { "aria-disabled": true, tabIndex: -1 })}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                if (!project.url) e.preventDefault();
+                            }}
+                            className={`inline-flex h-10 items-center justify-center gap-1 rounded-lg px-3 text-[13px] font-medium transition-colors duration-200 ${
+                                project.url ? styles.liveSite : styles.liveSiteMuted
+                            } ${getThemeFocusRing(currentTheme)}`}
+                            aria-label={
+                                project.url
+                                    ? `Visit ${project.title} live site`
+                                    : `${project.title} live site not linked`
+                            }
+                        >
+                            Live site
+                            {project.url && <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </motion.article>
     );
 };
 

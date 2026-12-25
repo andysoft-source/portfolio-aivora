@@ -8,6 +8,8 @@ const OptimizedImage = ({
   className = "", 
   loading = "lazy",
   aspectRatio = "aspect-video",
+  objectFit = "cover",
+  matchSource = false,
   showSkeleton = true,
   onLoad,
   onError,
@@ -15,11 +17,13 @@ const OptimizedImage = ({
 }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [sourceRatio, setSourceRatio] = useState(null);
   const imgRef = useRef(null);
 
   useEffect(() => {
     setImageLoaded(false);
     setImageError(false);
+    setSourceRatio(null);
   }, [src]);
 
   // Cached / already-complete images often never fire onLoad; opacity would stay 0 forever.
@@ -27,11 +31,13 @@ const OptimizedImage = ({
     const el = imgRef.current;
     if (el?.complete && el.naturalHeight > 0) {
       setImageLoaded(true);
+      setSourceRatio(el.naturalWidth / el.naturalHeight);
     }
   }, [src]);
 
   const handleLoad = (e) => {
     setImageLoaded(true);
+    setSourceRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight);
     if (onLoad) onLoad(e);
   };
 
@@ -41,7 +47,10 @@ const OptimizedImage = ({
   };
 
   return (
-    <div className={`relative overflow-hidden ${aspectRatio} ${className}`}>
+    <div
+      className={`relative overflow-hidden ${matchSource ? "" : aspectRatio} ${className}`}
+      style={matchSource ? { aspectRatio: sourceRatio || 16 / 9 } : undefined}
+    >
       {/* Skeleton loading state */}
       {showSkeleton && !imageLoaded && !imageError && (
         <Skeleton 
@@ -75,7 +84,7 @@ const OptimizedImage = ({
             loading={loading}
             onLoad={handleLoad}
             onError={handleError}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${objectFit === "contain" ? "object-contain" : "object-cover"}`}
             {...props}
           />
         </motion.div>

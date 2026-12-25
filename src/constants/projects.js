@@ -2,6 +2,70 @@ import { projectImages } from "./assets";
 
 export const PROJECTS = [
   {
+    title: "Metajive — Enterprise Digital Agency Platform",
+    image: projectImages.metajive,
+    description: {
+      summary:
+        "Next.js App Router flagship site for an enterprise digital agency delivering applied AI, agentic commerce, and brand systems for clients like Google, Nike, Lyft, and HP—built to serve heavy motion and case-study media without stalling first paint.",
+      features: [
+        "Next.js App Router architecture with code-split case-study routes across 24+ enterprise projects",
+        "Split-screen hero and interactive video reels with play/pause controls backed by AWS S3 media delivery",
+        "Modular service and capability showcases covering Applied AI, Shopify E-Commerce, and HubSpot CRM",
+        "HubSpot CRM lead capture, newsletter forms, and analytics wired into the contact funnel",
+        "Microsoft Clarity, GTM, and OneSignal integrated with clean client-side script loading",
+        "SEO and answer-engine optimization (SEO/AEO) metadata with responsive editorial typography",
+      ],
+    },
+    url: "https://www.metajive.com/",
+    technologies: {
+      main: ["Next.js", "React", "TypeScript", "AWS S3"],
+      others: ["HubSpot", "Clarity", "GTM", "SEO/AEO"],
+    },
+  },
+  {
+    title: "Goodee — Curated Sustainable Marketplace",
+    image: projectImages.goodee,
+    description: {
+      summary:
+        "Shopify storefront for a B Corp home and lifestyle marketplace: products from independent makers are sold alongside the impact values behind them, across currencies and languages, without the storefront turning into a plugin graveyard.",
+      features: [
+        "Symmetry theme extended with custom Liquid sections for maker stories, value badges, and editorial collections",
+        "Per-maker impact attributes (natural materials, heritage craft, carbon reduction) surfaced on product and collection pages",
+        "Multi-currency pricing and Weglot translation without duplicating catalog data",
+        "Yotpo reviews and wishlist state kept consistent on cards, product pages, and quick views",
+        "Klaviyo flows, Gorgias support, and Klarna checkout wired in through the theme instead of hard-coded scripts",
+        "Consent-gated tag loading for GTM, Meta, and affiliate pixels to protect page speed and compliance",
+      ],
+    },
+    url: "https://www.goodeeworld.com/",
+    technologies: {
+      main: ["Shopify", "Liquid", "JavaScript", "Klaviyo"],
+      others: ["Weglot", "Yotpo", "Gorgias", "Klarna"],
+    },
+  },
+  {
+    title: "Lyxen — Independent Digital Studio",
+    image: projectImages.lyxen,
+    description: {
+      summary:
+        "Next.js studio site for an independent design and engineering practice. Case studies, expertise, a short journal, and a project brief sit on one restrained layout, with custom scroll motion and a studio assistant rather than a stack of third-party widgets.",
+      features: [
+        "App Router routes for Home, About, Work, Expertise, Thinking, Contact, and query-driven case studies",
+        "Sticky showreel with pause and mute controls over a mapped route still",
+        "Expertise menu covering websites, software, mobile apps, commerce, research, and design systems",
+        "Work index and case pages keyed by project id, from Harbor House through Glasshouse",
+        "Project brief form posting JSON to a contact endpoint, with typed failure states and a mail fallback",
+        "Studio assistant wired to a chat endpoint, including copy for when the model is unavailable",
+        "Custom wheel smoothing, scroll-linked background color, and View Transitions between pages",
+      ],
+    },
+    url: "https://lyxensite-zeta.vercel.app/",
+    technologies: {
+      main: ["Next.js", "React", "JavaScript", "CSS"],
+      others: ["View Transitions", "Vercel", "REST"],
+    },
+  },
+  {
     title: "Automotive Parts Management Platform",
     image: projectImages.automotiveParts,
     description: {
@@ -64,27 +128,6 @@ export const PROJECTS = [
     technologies: {
       main: ["React Native", "TypeScript", "MobX", "React Navigation"],
       others: ["Android", "Figma"],
-    },
-  },
-  {
-    title: "Orbix — Intelligent Command Center",
-    image: projectImages.orbix,
-    description: {
-      summary:
-        "Operator command plane across Telegram, a NestJS API, and a web console: tasks, timed delivery, governed GPT-4 assistance, and webhook automations share one identity instead of living inside a single fragile bot.",
-      features: [
-        "One operator identity across the messenger and the console",
-        "Channel adapter with Telegram in production and Discord attachable without rewriting the core",
-        "Precision scheduling so reminders leave on time, not on the next poll",
-        "GPT-4 as a governed assistant, with capabilities scoped per operator role",
-        "BullMQ jobs on Redis, durable state in PostgreSQL through Prisma",
-        "Outbound automations through signed webhooks, with a bilingual operator console",
-      ],
-    },
-    url: "",
-    technologies: {
-      main: ["NestJS", "PostgreSQL", "Redis", "Prisma", "BullMQ"],
-      others: ["Telegram", "Discord", "GPT-4"],
     },
   },
   {
@@ -188,44 +231,6 @@ export const PROJECTS = [
     },
   },
   {
-    title: "CartForge",
-    image: projectImages.cartForgeCover,
-    description: {
-      summary:
-        "Full retail stack with checkout, inventory variants, and ops dashboards—Redis-backed reads for snappy catalog pages.",
-      features: [
-        "Stripe Checkout and webhook-driven order state",
-        "Variant matrix (size, color, bundle) without spreadsheet hacks",
-        "Redis layer for hot product and cart fragments",
-        "Sales snapshots and funnel-friendly analytics widgets",
-      ],
-    },
-    url: "https://mern-e-commerce-store-8w0a.onrender.com/",
-    technologies: {
-      main: ["React", "Node.js", "MongoDB", "Stripe"],
-      others: ["Redis", "Zustand", "Cloudinary"],
-    },
-  },
-  {
-    title: "CycleBill",
-    image: projectImages.cycleBillCover,
-    description: {
-      summary:
-        "Subscription lifecycle console—plans, trials, dunning-friendly webhooks, and customer portal flows on Next.js.",
-      features: [
-        "Stripe Billing primitives for monthly and annual plans",
-        "Webhook idempotency and audit-friendly event log",
-        "Theme-aware customer area (light / dark)",
-        "Kinde-handled identities with minimal custom auth code",
-      ],
-    },
-    url: "",
-    technologies: {
-      main: ["Next.js", "Stripe", "Prisma", "Kinde"],
-      others: ["PostgreSQL", "Vercel", "Webhooks"],
-    },
-  },
-  {
     title: "NestMap",
     image: projectImages.mernEstate,
     description: {
@@ -242,25 +247,6 @@ export const PROJECTS = [
     technologies: {
       main: ["React", "Node.js", "MongoDB", "Firebase"],
       others: ["Map APIs", "Tailwind CSS", "Express"],
-    },
-  },
-  {
-    title: "PlayAxis",
-    image: projectImages.gameHub,
-    description: {
-      summary:
-        "Arcade lobby for quick sessions—TypeScript game shell with saved progress and shareable score cards.",
-      features: [
-        "Touch and keyboard controls with responsive canvas layouts",
-        "Local progress checkpoints between sessions",
-        "Social share hooks for highlights",
-        "Vercel-friendly static + edge delivery",
-      ],
-    },
-    url: "https://game-hub-two-zeta.vercel.app/",
-    technologies: {
-      main: ["React", "TypeScript", "Vite", "Vercel"],
-      others: ["Canvas API", "PWA-ready"],
     },
   },
 ];

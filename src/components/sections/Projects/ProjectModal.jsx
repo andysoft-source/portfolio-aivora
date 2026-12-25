@@ -1,32 +1,22 @@
-"use client"
-
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useRef, useEffect } from "react"
 import PropTypes from "prop-types"
+import { ArrowUpRight, X } from "lucide-react"
 import { useTheme } from "../../../contexts/ThemeContext"
 import { getThemeFocusRing } from "../../../utils/accessibility"
 import OptimizedImage from "../../ui/common/OptimizedImage"
-import Button from "../../ui/common/Button"
-import LiveDemoPreview from "./LiveDemoPreview"
 
-// Animation variants
 const modalVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.95,
-    y: 20,
-  },
+  hidden: { opacity: 0, y: 16 },
   visible: {
     opacity: 1,
-    scale: 1,
     y: 0,
-    transition: { duration: 0.3, ease: "easeOut" },
+    transition: { duration: 0.28, ease: "easeOut" },
   },
   exit: {
     opacity: 0,
-    scale: 0.95,
-    y: 20,
-    transition: { duration: 0.2, ease: "easeIn" },
+    y: 12,
+    transition: { duration: 0.18, ease: "easeIn" },
   },
 }
 
@@ -36,109 +26,87 @@ const backdropVariants = {
   exit: { opacity: 0 },
 }
 
-const contentVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { delay: 0.1, duration: 0.3 },
-  },
-}
+const TABS = [
+  { id: "overview", label: "Overview" },
+  { id: "features", label: "Features" },
+  { id: "tech", label: "Tech Stack" },
+]
 
 export default function ProjectModal({ project, onClose }) {
   const { currentTheme } = useTheme()
+  const isLight = currentTheme === "light"
   const [activeTab, setActiveTab] = useState("overview")
-  const [showLivePreview, setShowLivePreview] = useState(false)
   const modalRef = useRef(null)
   const firstFocusableRef = useRef(null)
 
-  // Get theme-specific styles
-  const getThemeStyles = () => {
-    if (currentTheme === "light") {
-      return {
-        modal: "bg-white border-zinc-200",
-        header: "text-zinc-900 border-zinc-200",
+  const extraTechnologies =
+    project?.technologies.others?.length > 0
+      ? project.technologies.others
+      : project?.technologies.additional ?? []
+
+  const styles = isLight
+    ? {
+        modal:
+          "bg-white border-zinc-200/90 shadow-[0_24px_64px_rgba(24,24,27,0.16)]",
+        title: "text-zinc-900",
         text: "text-zinc-600",
-        textSecondary: "text-zinc-500",
-        button: "bg-zinc-100 hover:bg-zinc-200 text-zinc-700",
-        buttonPrimary: "bg-teal-700 hover:bg-teal-800 text-white",
-        badge: "bg-teal-50 text-teal-800 border-teal-100",
+        muted: "text-zinc-500",
         divider: "border-zinc-200",
-        tab: "hover:bg-zinc-100",
-        tabActive: "bg-zinc-100 text-zinc-900",
+        tab: "text-zinc-500 hover:text-zinc-800",
+        tabActive: "text-zinc-900",
+        tabLine: "bg-teal-800",
+        chip: "border-zinc-200 bg-zinc-50 text-zinc-700",
+        feature: "border-zinc-200 bg-zinc-50",
+        index: "text-teal-800",
+        close: "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800",
+        liveSite: "bg-teal-800 text-white hover:bg-teal-900",
+        ghost:
+          "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300 hover:bg-zinc-50",
       }
-    }
-    return {
-      modal: "bg-zinc-900 border-zinc-800",
-      header: "text-zinc-50 border-zinc-800",
-      text: "text-zinc-300",
-      textSecondary: "text-zinc-400",
-      button: "bg-zinc-800 hover:bg-zinc-700 text-zinc-300",
-      buttonPrimary: "bg-teal-600 hover:bg-teal-500 text-zinc-950",
-      badge: "bg-teal-500/20 text-teal-300 border-teal-500/30",
-      divider: "border-zinc-800",
-      tab: "hover:bg-zinc-800",
-      tabActive: "bg-zinc-800 text-zinc-50",
-    }
-  }
+    : {
+        modal:
+          "bg-zinc-900 border-white/[0.08] shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_28px_72px_rgba(0,0,0,0.48)]",
+        title: "text-zinc-50",
+        text: "text-zinc-300",
+        muted: "text-zinc-400",
+        divider: "border-white/[0.08]",
+        tab: "text-zinc-500 hover:text-zinc-200",
+        tabActive: "text-zinc-50",
+        tabLine: "bg-teal-400",
+        chip: "border-white/[0.08] bg-white/[0.04] text-zinc-300",
+        feature: "border-white/[0.08] bg-white/[0.03]",
+        index: "text-teal-300",
+        close: "text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100",
+        liveSite: "bg-teal-500 text-zinc-950 hover:bg-teal-400",
+        ghost:
+          "border-white/[0.10] bg-white/[0.03] text-zinc-200 hover:border-white/[0.16] hover:bg-white/[0.06]",
+      }
 
-  const styles = getThemeStyles()
-
-  // Handle escape key and focus management
   useEffect(() => {
     if (!project) return
 
+    setActiveTab("overview")
+
     const handleEscape = (e) => {
-      if (e.key === "Escape") {
-        onClose()
-      }
+      if (e.key === "Escape") onClose()
     }
 
     document.addEventListener("keydown", handleEscape)
-    
-    // Only lock body scroll on desktop, let mobile scroll naturally
-    const isMobileDevice = window.innerWidth < 768
-    if (!isMobileDevice) {
-      document.body.style.overflow = "hidden"
-    }
+    document.body.style.overflow = "hidden"
 
-    // Focus first focusable element
-    setTimeout(() => {
+    const focusTimer = window.setTimeout(() => {
       firstFocusableRef.current?.focus()
-    }, 100)
+    }, 80)
 
     return () => {
       document.removeEventListener("keydown", handleEscape)
-      if (!isMobileDevice) {
-        document.body.style.overflow = ""
-      }
+      document.body.style.overflow = ""
+      window.clearTimeout(focusTimer)
     }
   }, [project, onClose])
 
   const handleBackdropClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose()
-    }
-  }
-
-  // Determine available tabs based on project data
-  const baseTabs = [
-    { id: "overview", label: "Overview", icon: "📋" },
-    { id: "features", label: "Features", icon: "✨" },
-    { id: "tech", label: "Tech Stack", icon: "⚡" },
-  ]
-
-  // Add live preview tab if project has URL
-  const tabs = project?.url ? [...baseTabs, { id: "preview", label: "Live Preview", icon: "🚀" }] : baseTabs
-
-  // Handle tab change - manage live preview state
-  const handleTabChange = (tabId) => {
-    setActiveTab(tabId)
-    if (tabId === "preview") {
-      setShowLivePreview(true)
-    } else {
-      setShowLivePreview(false)
-    }
+    if (e.target === e.currentTarget) onClose()
   }
 
   if (!project) return null
@@ -150,7 +118,7 @@ export default function ProjectModal({ project, onClose }) {
         initial="hidden"
         animate="visible"
         exit="exit"
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-start sm:items-center justify-center p-1 sm:p-4 pt-4 sm:pt-4"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-sm sm:p-6"
         onClick={handleBackdropClick}
       >
         <motion.div
@@ -159,250 +127,181 @@ export default function ProjectModal({ project, onClose }) {
           initial="hidden"
           animate="visible"
           exit="exit"
-          className={`relative rounded-xl sm:rounded-2xl border shadow-2xl w-full max-w-sm sm:max-w-lg md:max-w-2xl lg:max-w-4xl max-h-[98vh] sm:max-h-[90vh] flex flex-col overflow-hidden ${styles.modal}`}
+          className={`relative flex h-[min(88vh,720px)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border ${styles.modal}`}
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
           aria-describedby="modal-description"
         >
-          {/* Header */}
-          <div className={`flex items-start justify-between p-4 sm:p-6 border-b ${styles.divider}`}>
-            <div className="flex-1 min-w-0 pr-3">
+          <div className={`flex items-start justify-between gap-4 border-b px-5 py-4 ${styles.divider}`}>
+            <div className="min-w-0">
               <h2
                 id="modal-title"
-                className={`text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-2 ${styles.header} line-clamp-2`}
+                className={`line-clamp-2 text-[1.125rem] font-semibold leading-snug tracking-[-0.02em] ${styles.title}`}
               >
                 {project.title}
               </h2>
-              <p className={`text-xs sm:text-sm ${styles.textSecondary} line-clamp-2`}>{project.description.summary}</p>
+              <p
+                id="modal-description"
+                className={`mt-1.5 line-clamp-2 text-[13px] leading-5 ${styles.muted}`}
+              >
+                {project.description.summary}
+              </p>
             </div>
             <button
               ref={firstFocusableRef}
+              type="button"
               onClick={onClose}
-              className={`flex-shrink-0 p-2 rounded-lg transition-colors ${styles.button} ${getThemeFocusRing(currentTheme)}`}
+              className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg transition-colors ${styles.close} ${getThemeFocusRing(currentTheme)}`}
               aria-label="Close project details"
             >
-              <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
+              <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </div>
 
-          {/* Navigation Tabs - Scrollable on mobile */}
-          <div className={`flex border-b ${styles.divider} overflow-x-auto scrollbar-hide flex-shrink-0`}>
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => handleTabChange(tab.id)}
-                className={`flex-shrink-0 px-3 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-medium transition-colors whitespace-nowrap ${activeTab === tab.id ? styles.tabActive : `${styles.text} ${styles.tab}`
+          <div
+            className={`flex flex-shrink-0 gap-1 overflow-x-auto border-b px-3 scrollbar-hide ${styles.divider}`}
+            role="tablist"
+          >
+            {TABS.map((tab) => {
+              const selected = activeTab === tab.id
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative h-11 flex-shrink-0 px-3 text-[13px] font-medium transition-colors ${
+                    selected ? styles.tabActive : styles.tab
                   } ${getThemeFocusRing(currentTheme)}`}
-                aria-selected={activeTab === tab.id}
-                role="tab"
-              >
-                <span className="mr-1 sm:mr-2">{tab.icon}</span>
-                <span className="hidden xs:inline sm:inline">{tab.label}</span>
-              </button>
-            ))}
+                  aria-selected={selected}
+                  role="tab"
+                >
+                  {tab.label}
+                  {selected && (
+                    <span className={`absolute inset-x-3 bottom-0 h-0.5 rounded-full ${styles.tabLine}`} />
+                  )}
+                </button>
+              )
+            })}
           </div>
 
-          {/* Content Area */}
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-behavior-contain">
-            <motion.div
-              key={activeTab}
-              variants={contentVariants}
-              initial="hidden"
-              animate="visible"
-              className="p-3 sm:p-6"
-            >
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="px-5 py-5">
               {activeTab === "overview" && (
-                <div className="space-y-4 sm:space-y-6">
-                  {/* Project Image */}
-                  <div className="relative rounded-lg sm:rounded-xl overflow-hidden">
+                <div className="space-y-5">
+                  <div className="overflow-hidden rounded-xl">
                     <OptimizedImage
                       src={project.image}
                       alt={project.title}
-                      className="w-full aspect-video object-cover"
+                      matchSource
                     />
                   </div>
-
-                  {/* Project Description */}
                   <div>
-                    <h3 className={`text-base sm:text-lg font-semibold mb-2 sm:mb-3 ${styles.header}`}>
-                      About This Project
+                    <h3 className={`mb-2 text-[13px] font-medium uppercase tracking-[0.12em] ${styles.muted}`}>
+                      About
                     </h3>
-                    <p className={`text-sm sm:text-base leading-relaxed ${styles.text}`}>
+                    <p className={`text-[15px] leading-6 ${styles.text}`}>
                       {project.description.detailed || project.description.summary}
                     </p>
                   </div>
-
-                  {/* Key Stats */}
-                  {(project.stats || project.github || project.year) && (
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
-                      {project.stats?.stars && (
-                        <div className={`text-center p-3 sm:p-4 rounded-lg ${styles.button}`}>
-                          <div className={`text-lg sm:text-2xl font-bold ${styles.header}`}>{project.stats.stars}</div>
-                          <div className={`text-xs ${styles.textSecondary}`}>GitHub Stars</div>
-                        </div>
-                      )}
-                      {project.stats?.forks && (
-                        <div className={`text-center p-3 sm:p-4 rounded-lg ${styles.button}`}>
-                          <div className={`text-lg sm:text-2xl font-bold ${styles.header}`}>{project.stats.forks}</div>
-                          <div className={`text-xs ${styles.textSecondary}`}>Forks</div>
-                        </div>
-                      )}
-                      {project.stats?.downloads && (
-                        <div className={`text-center p-3 sm:p-4 rounded-lg ${styles.button}`}>
-                          <div className={`text-lg sm:text-2xl font-bold ${styles.header}`}>
-                            {project.stats.downloads}
-                          </div>
-                          <div className={`text-xs ${styles.textSecondary}`}>Downloads</div>
-                        </div>
-                      )}
-                      {project.year && (
-                        <div className={`text-center p-3 sm:p-4 rounded-lg ${styles.button}`}>
-                          <div className={`text-lg sm:text-2xl font-bold ${styles.header}`}>{project.year}</div>
-                          <div className={`text-xs ${styles.textSecondary}`}>Year Built</div>
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               )}
 
               {activeTab === "features" && (
-                <div className="space-y-3 sm:space-y-4">
-                  <h3 className={`text-base sm:text-lg font-semibold mb-3 sm:mb-4 ${styles.header}`}>
-                    Key Features & Highlights
+                <div className="space-y-3">
+                  <h3 className={`text-[13px] font-medium uppercase tracking-[0.12em] ${styles.muted}`}>
+                    Highlights
                   </h3>
-                  <div className="grid gap-2 sm:gap-3">
+                  <ul className="space-y-2">
                     {project.description.features.map((feature, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.1 }}
-                        className={`p-3 sm:p-4 rounded-lg border ${styles.button}`}
+                      <li
+                        key={feature}
+                        className={`flex gap-3 rounded-xl border px-3.5 py-3 ${styles.feature}`}
                       >
-                        <div className="flex items-start gap-2 sm:gap-3">
-                          <span
-                            className={`text-xs sm:text-sm ${styles.buttonPrimary} px-2 py-1 rounded font-bold flex-shrink-0`}
-                          >
-                            {index + 1}
-                          </span>
-                          <p className={`flex-1 text-sm sm:text-base ${styles.text}`}>{feature}</p>
-                        </div>
-                      </motion.div>
+                        <span className={`w-5 flex-shrink-0 pt-0.5 text-[12px] font-semibold tabular-nums ${styles.index}`}>
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <p className={`text-[14px] leading-6 ${styles.text}`}>{feature}</p>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               )}
 
               {activeTab === "tech" && (
-                <div className="space-y-4 sm:space-y-6">
+                <div className="space-y-5">
                   <div>
-                    <h3 className={`text-base sm:text-lg font-semibold mb-3 sm:mb-4 ${styles.header}`}>
-                      Primary Technologies
+                    <h3 className={`mb-3 text-[13px] font-medium uppercase tracking-[0.12em] ${styles.muted}`}>
+                      Primary
                     </h3>
-                    <div className="flex flex-wrap gap-2 sm:gap-3">
-                      {project.technologies.main.map((tech, index) => (
-                        <motion.span
+                    <div className="flex flex-wrap gap-1.5">
+                      {project.technologies.main.map((tech) => (
+                        <span
                           key={tech}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: index * 0.05 }}
-                          className={`px-3 sm:px-4 py-1 sm:py-2 rounded-full border font-medium text-sm ${styles.badge}`}
+                          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium leading-4 ${styles.chip}`}
                         >
                           {tech}
-                        </motion.span>
+                        </span>
                       ))}
                     </div>
                   </div>
-
-                  {project.technologies.additional && project.technologies.additional.length > 0 && (
+                  {extraTechnologies.length > 0 && (
                     <div>
-                      <h4 className={`text-sm sm:text-base font-medium mb-2 sm:mb-3 ${styles.text}`}>
-                        Additional Tools & Libraries
-                      </h4>
-                      <div className="flex flex-wrap gap-1 sm:gap-2">
-                        {project.technologies.additional.map((tech, index) => (
-                          <motion.span
+                      <h3 className={`mb-3 text-[13px] font-medium uppercase tracking-[0.12em] ${styles.muted}`}>
+                        Also used
+                      </h3>
+                      <div className="flex flex-wrap gap-1.5">
+                        {extraTechnologies.map((tech) => (
+                          <span
                             key={tech}
-                            initial={{ opacity: 0, scale: 0.8 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ delay: 0.2 + index * 0.03 }}
-                            className={`px-2 sm:px-3 py-1 rounded-full text-xs sm:text-sm border opacity-80 ${styles.badge}`}
+                            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium leading-4 ${styles.chip}`}
                           >
                             {tech}
-                          </motion.span>
+                          </span>
                         ))}
                       </div>
                     </div>
                   )}
-
-                  {project.technologies.others && project.technologies.others.length > 0 && (
-                    <div className={`text-xs sm:text-sm ${styles.textSecondary}`}>
-                      <p>Also utilized: {project.technologies.others.join(" • ")}</p>
-                    </div>
-                  )}
                 </div>
               )}
-
-              {activeTab === "preview" && project.url && (
-                <div className="space-y-3 sm:space-y-4">
-                  <div className="flex items-center justify-between mb-3 sm:mb-4">
-                    <h3 className={`text-base sm:text-lg font-semibold ${styles.header}`}>Interactive Live Preview</h3>
-                    <span className={`text-xs px-2 py-1 rounded-full ${styles.badge}`}>Live Site</span>
-                  </div>
-                  <div className={`rounded-lg border overflow-hidden ${styles.divider}`}>
-                    <LiveDemoPreview
-                      project={project}
-                      isVisible={showLivePreview}
-                      onClose={() => setShowLivePreview(false)}
-                    />
-                  </div>
-                  <div className={`text-xs sm:text-sm ${styles.textSecondary} text-center`}>
-                    <p>💡 Tip: Click the device icons above to switch between desktop, tablet, and mobile views</p>
-                  </div>
-                </div>
-              )}
-            </motion.div>
+            </div>
           </div>
 
-          {/* Footer Actions - Stack on mobile */}
-          <div className={`p-3 sm:p-6 border-t ${styles.divider}`}>
-            <div className="flex flex-col sm:flex-row gap-1.5 sm:gap-3">
-              {project.url && (
-                <Button
-                  variant="primary"
-                  className="w-full sm:flex-1 text-sm sm:text-base"
-                  onClick={() => window.open(project.url, "_blank", "noopener,noreferrer")}
-                  aria-label={`Visit ${project.title} live site`}
-                >
-                  <span className="mr-2">🚀</span>
-                  Visit Live Project
-                </Button>
-              )}
-              {project.github && (
-                <Button
-                  variant="secondary"
-                  className="w-full sm:flex-1 text-sm sm:text-base"
-                  onClick={() => window.open(project.github, "_blank", "noopener,noreferrer")}
-                  aria-label={`View ${project.title} source code`}
-                >
-                  <span className="mr-2">💻</span>
-                  View Source
-                </Button>
-              )}
-              <Button
-                variant="ghost"
-                onClick={onClose}
-                className="w-full sm:w-auto sm:px-6 text-sm sm:text-base"
-                aria-label="Close modal"
+          <div className={`flex flex-shrink-0 items-center gap-2 border-t px-5 py-4 ${styles.divider}`}>
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex h-10 flex-1 items-center justify-center gap-1 rounded-lg px-3 text-[13px] font-medium transition-colors ${styles.liveSite} ${getThemeFocusRing(currentTheme)}`}
+                aria-label={`Visit ${project.title} live site`}
               >
-                Close
-              </Button>
-            </div>
+                Live site
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex h-10 flex-1 items-center justify-center rounded-lg border px-3 text-[13px] font-medium transition-colors ${styles.ghost} ${getThemeFocusRing(currentTheme)}`}
+                aria-label={`View ${project.title} source code`}
+              >
+                Source
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className={`inline-flex h-10 items-center justify-center rounded-lg border px-4 text-[13px] font-medium transition-colors ${styles.ghost} ${getThemeFocusRing(currentTheme)} ${
+                project.url || project.github ? "" : "flex-1"
+              }`}
+              aria-label="Close modal"
+            >
+              Close
+            </button>
           </div>
         </motion.div>
       </motion.div>

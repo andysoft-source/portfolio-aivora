@@ -35,7 +35,7 @@ export default function Projects() {
                 variants={cardContainerVariants}
                 initial="hidden"
                 animate="visible"
-                className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 lg:gap-10 projects-grid"
+                className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-7 projects-grid"
             >
                 {PROJECTS.length > 0 ? (
                     PROJECTS.map((project) => (
